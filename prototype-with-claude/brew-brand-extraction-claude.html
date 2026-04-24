@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew — Brand Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0c0e;
+  --bg2: #111114;
+  --bg3: #18181c;
+  --border: rgba(255,255,255,0.07);
+  --border-md: rgba(255,255,255,0.12);
+  --border-hi: rgba(255,255,255,0.22);
+  --text: #f0f0f0;
+  --text-2: #888;
+  --text-3: #555;
+  --accent: #f97316;
+  --accent-dim: rgba(249,115,22,0.12);
+  --accent-glow: rgba(249,115,22,0.3);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.12);
+  --amber: #f59e0b;
+  --r: 10px;
+  --r-lg: 16px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Geist', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN SYSTEM
+═══════════════════════════════════════════ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 1 — WELCOME
+═══════════════════════════════════════════ */
+#s-welcome {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.welcome-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 52px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { display: block; }
+
+.welcome-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.welcome-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.welcome-sub {
+  font-size: 15px;
+  color: var(--text-2);
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+.input-group {
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg3);
+  border: 1px solid var(--border-md);
+  border-radius: var(--r);
+  transition: border-color 0.2s;
+}
+.input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.input-prefix {
+  padding: 0 0 0 14px;
+  font-size: 13px;
+  color: var(--text-3);
+  font-family: 'Geist Mono', monospace;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.domain-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--text);
+  padding: 13px 14px 13px 4px;
+  caret-color: var(--accent);
+}
+.domain-input::placeholder { color: var(--text-3); }
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  height: 42px;
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Geist', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-md);
+  color: var(--text-2);
+}
+.btn-ghost:hover {
+  border-color: var(--border-hi);
+  color: var(--text);
+  background: var(--bg3);
+}
+.btn-fill {
+  background: var(--accent);
+  color: #fff;
+  flex: 2;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.btn-fill:hover {
+  background: #7173f4;
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+.btn-fill:active { transform: scale(0.98); }
+
+/* ═══════════════════════════════════════════
+   SCREEN 2 — SPLIT: SCAN + BRAND
+═══════════════════════════════════════════ */
+#s-split {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.split-topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.topbar-domain-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--text);
+}
+.scan-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.topbar-status {
+  font-size: 12px;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-bar-mini {
+  width: 80px;
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.status-bar-mini-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+.split-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+/* LEFT — BROWSER SCAN */
+.scan-panel {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.browser-chrome {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.browser-dots {
+  display: flex;
+  gap: 5px;
+}
+.browser-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+}
+.browser-address {
+  flex: 1;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  color: var(--text-2);
+  font-family: 'Geist Mono', monospace;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.https-badge {
+  color: var(--green);
+  font-size: 10px;
+}
+
+.browser-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: #0f0f12;
+}
+
+/* Fake website being scanned */
+.fake-website {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* Scan overlay beam */
+.scan-beam {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  z-index: 10;
+  transition: top 0.08s linear;
+  box-shadow: 0 0 12px var(--accent);
+}
+.scan-beam.active { opacity: 1; }
+
+/* Fake nav */
+.fw-nav {
+  height: 44px;
+  background: #18181c;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: relative;
+}
+.fw-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fw-logo-shape {
+  width: 22px; height: 22px;
+  background: #5e6ad2;
+  border-radius: 6px;
+}
+.fw-logo-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e0e0e0;
+  letter-spacing: -0.01em;
+}
+.fw-nav-links {
+  display: flex;
+  gap: 18px;
+}
+.fw-nav-link {
+  font-size: 11px;
+  color: #888;
+}
+.fw-nav-cta {
+  font-size: 11px;
+  background: #5e6ad2;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+/* Fake hero */
+.fw-hero {
+  padding: 28px 24px 20px;
+  background: #0f0f12;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.fw-hero-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #5e6ad2;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.fw-hero-h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #e8e8e8;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+  max-width: 260px;
+}
+.fw-hero-p {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.5;
+  max-width: 260px;
+  margin-bottom: 14px;
+}
+.fw-hero-btns {
+  display: flex;
+  gap: 8px;
+}
+.fw-btn-p {
+  font-size: 10px;
+  background: #5e6ad2;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 5px;
+}
+.fw-btn-s {
+  font-size: 10px;
+  border: 1px solid #333;
+  color: #999;
+  padding: 6px 14px;
+  border-radius: 5px;
+}
+
+/* Fake color swatches row */
+.fw-colors {
+  display: flex;
+  gap: 0;
+  padding: 14px 24px;
+  background: #18181c;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.fw-swatch {
+  width: 28px; height: 28px;
+  margin-right: 4px;
+  border-radius: 6px;
+}
+.fw-color-label { font-size: 9px; color: #555; margin-left: 8px; font-family: monospace; }
+
+/* Fake type specimen */
+.fw-type {
+  padding: 14px 24px;
+  background: #0f0f12;
+  border-bottom: 1px solid var(--border);
+}
+.fw-type-label { font-size: 9px; color: #555; margin-bottom: 6px; font-family: monospace; }
+.fw-type-specimen { font-size: 18px; font-weight: 600; color: #c0c0c0; letter-spacing: -0.02em; }
+.fw-type-meta { font-size: 9px; color: #555; margin-top: 3px; }
+
+/* Fake cards */
+.fw-cards {
+  display: flex;
+  gap: 8px;
+  padding: 14px 24px;
+  background: #0f0f12;
+}
+.fw-card {
+  flex: 1;
+  background: #18181c;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+}
+.fw-card-icon { width: 16px; height: 16px; background: #5e6ad2; border-radius: 4px; margin-bottom: 6px; }
+.fw-card-t { font-size: 10px; font-weight: 500; color: #c0c0c0; margin-bottom: 3px; }
+.fw-card-p { font-size: 9px; color: #555; line-height: 1.4; }
+
+/* Highlight overlays on elements */
+.scan-highlight {
+  position: absolute;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent-dim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 5;
+}
+.scan-highlight.visible { opacity: 1; }
+
+/* RIGHT — BRAND INFO PANEL */
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brand-panel-header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.brand-panel-title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.brand-sections {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+.brand-sections::-webkit-scrollbar { width: 4px; }
+.brand-sections::-webkit-scrollbar-track { background: transparent; }
+.brand-sections::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+
+.brand-section {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.brand-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bs-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bs-label-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Logo section */
+.logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark-lg {
+  width: 48px; height: 48px;
+  background: #5e6ad2;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.logo-text-info { display: flex; flex-direction: column; gap: 3px; }
+.logo-name { font-size: 16px; font-weight: 500; color: var(--text); letter-spacing: -0.01em; }
+.logo-tagline { font-size: 12px; color: var(--text-2); }
+
+/* Color palette section */
+.palette-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.palette-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.palette-swatch {
+  width: 32px; height: 32px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.palette-swatch:hover { transform: scale(1.08); }
+.palette-info { flex: 1; }
+.palette-hex {
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--text);
+  margin-bottom: 1px;
+}
+.palette-role { font-size: 11px; color: var(--text-3); }
+
+/* Typography section */
+.type-preview-lg {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+.type-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.type-tag {
+  font-size: 11px;
+  color: var(--text-3);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: 'Geist Mono', monospace;
+}
+
+/* Voice section */
+.voice-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.voice-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-md);
+  color: var(--text-2);
+  background: var(--bg3);
+}
+.voice-summary {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+  padding: 10px 12px;
+  background: var(--bg3);
+  border-radius: 7px;
+  border-left: 2px solid var(--accent);
+}
+
+/* Bottom actions */
+.brand-actions {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease 1s;
+}
+.brand-actions.revealed { opacity: 1; }
+.btn-sm-ghost {
+  flex: 1;
+  height: 38px;
+  background: transparent;
+  border: 1px solid var(--border-md);
+  border-radius: var(--r);
+  color: var(--text-2);
+  font-size: 12px;
+  font-family: 'Geist', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.btn-sm-ghost:hover {
+  border-color: var(--border-hi);
+  color: var(--text);
+  background: var(--bg3);
+}
+.btn-sm-fill {
+  flex: 2;
+  height: 38px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--r);
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Geist', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s;
+  box-shadow: 0 0 16px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-sm-fill:hover { background: #7173f4; }
+
+/* ═══════════════════════════════════════════
+   SCREEN 3 — MANUAL SETUP (full page)
+═══════════════════════════════════════════ */
+#s-manual {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.manual-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.manual-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  background: var(--bg2);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sidebar-head {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.sidebar-head-title {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.sidebar-head-domain {
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+  color: var(--text-2);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  border-radius: 0;
+  position: relative;
+}
+.sidebar-item:hover { background: var(--bg3); color: var(--text); }
+.sidebar-item.active {
+  color: var(--text);
+  background: var(--bg3);
+}
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+}
+.step-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: var(--text-3);
+  flex-shrink: 0;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.sidebar-item.done .step-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 9px;
+}
+.sidebar-item.active .step-circle {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.manual-content-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.manual-content {
+  flex: 1;
+  padding: 32px 36px;
+  overflow-y: auto;
+}
+.manual-content::-webkit-scrollbar { width: 4px; }
+.manual-content::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+
+.mc-title { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+.mc-desc { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 28px; }
+
+.upload-zone {
+  border: 1.5px dashed var(--border-md);
+  border-radius: var(--r-lg);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg2);
+  margin-bottom: 14px;
+}
+.upload-zone:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.upload-icon-wrap {
+  width: 40px; height: 40px;
+  background: var(--bg3);
+  border: 1px solid var(--border-md);
+  border-radius: 10px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.upload-main { font-size: 13px; color: var(--text); margin-bottom: 4px; font-weight: 500; }
+.upload-hint { font-size: 11px; color: var(--text-3); }
+
+.file-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+.file-item:hover { border-color: var(--border-md); }
+.file-ext-badge {
+  font-size: 9px;
+  font-weight: 600;
+  font-family: 'Geist Mono', monospace;
+  background: var(--bg3);
+  border: 1px solid var(--border-md);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.file-name { flex: 1; color: var(--text-2); }
+.file-size { font-size: 11px; color: var(--text-3); font-family: 'Geist Mono', monospace; }
+
+/* Theme picker */
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.theme-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-card:hover { border-color: var(--border-md); }
+.theme-card.selected { border-color: var(--accent); background: var(--accent-dim); }
+.theme-preview {
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.theme-dot { width: 12px; height: 12px; border-radius: 50%; }
+.theme-name { font-size: 12px; font-weight: 500; color: var(--text); }
+.theme-desc { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+/* Form fields */
+.field-group { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 11px; font-weight: 500; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; }
+.field-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border-md);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  font-family: 'Geist', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.field-input::placeholder { color: var(--text-3); }
+.field-prefix-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--bg2);
+  border: 1px solid var(--border-md);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.field-prefix-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.field-prefix-label {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-3);
+  background: var(--bg3);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: 'Geist Mono', monospace;
+}
+.field-prefix-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: 'Geist', sans-serif;
+}
+.field-prefix-input::placeholder { color: var(--text-3); }
+
+textarea.field-input {
+  height: 100px;
+  resize: none;
+  line-height: 1.6;
+}
+
+.brand-summary-box {
+  margin-top: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.bs-box-title { font-size: 11px; font-weight: 500; color: var(--text-3); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+.bs-box-content { font-size: 12px; color: var(--text-2); line-height: 1.7; }
+
+.manual-footer {
+  padding: 14px 36px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.footer-skip {
+  font-size: 12px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color 0.15s;
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  padding: 0;
+}
+.footer-skip:hover { color: var(--text-2); }
+.footer-continue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-indicator {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: 'Geist Mono', monospace;
+}
+
+/* Notice bar */
+.notice-bar {
+  background: rgba(245,158,11,0.08);
+  border-bottom: 1px solid rgba(245,158,11,0.2);
+  padding: 10px 24px;
+  font-size: 12px;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Misc utils */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1: WELCOME
+══════════════════════════════════════════ -->
+<div class="screen active" id="s-welcome">
+  <div class="welcome-logo">
+    <div class="logo-mark">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <circle cx="7" cy="7" r="5.5" stroke="white" stroke-width="1.4"/>
+        <circle cx="7" cy="7" r="2" fill="white"/>
+      </svg>
+    </div>
+    BREW
+  </div>
+
+  <p class="welcome-eyebrow">Onboarding · Step 1 of 2</p>
+  <h1 class="welcome-title">Set up your brand</h1>
+  <p class="welcome-sub">Enter your website URL and we'll automatically extract your brand identity — logo, colors, fonts, and voice.</p>
+
+  <div class="input-group">
+    <div class="input-wrap">
+      <span class="input-prefix">https://</span>
+      <input class="domain-input" id="domain-input" type="text" placeholder="yourcompany.com" value="linear.app" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="action-row">
+      <button class="btn btn-ghost" onclick="goManualSetup()">Set up manually</button>
+      <button class="btn btn-fill" onclick="startExtraction()">
+        Extract brand
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 2: SPLIT — SCAN + BRAND
+══════════════════════════════════════════ -->
+<div class="screen" id="s-split" style="flex-direction:column;">
+
+  <!-- Top bar -->
+  <div class="split-topbar">
+    <div class="topbar-left">
+      <div class="topbar-domain-chip">
+        <div class="scan-dot" id="scan-dot"></div>
+        <span id="topbar-domain">linear.app</span>
+      </div>
+      <span style="color:var(--text-3); font-size:12px;" id="scan-step-label">Scanning website...</span>
+    </div>
+    <div class="topbar-status">
+      <span id="progress-pct" style="font-family:'Geist Mono',monospace; font-size:11px; color:var(--text-3);">0%</span>
+      <div class="status-bar-mini">
+        <div class="status-bar-mini-fill" id="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body: browser left | brand right -->
+  <div class="split-body">
+
+    <!-- LEFT: Fake browser + scan animation -->
+    <div class="scan-panel">
+      <div class="browser-chrome">
+        <div class="browser-dots">
+          <div class="browser-dot" style="background:#ff5f57"></div>
+          <div class="browser-dot" style="background:#febc2e"></div>
+          <div class="browser-dot" style="background:#28c840"></div>
+        </div>
+        <div class="browser-address">
+          <span class="https-badge">https</span>
+          <span id="browser-url">linear.app</span>
+        </div>
+      </div>
+
+      <div class="browser-viewport" id="browser-viewport">
+        <!-- Scan beam -->
+        <div class="scan-beam" id="scan-beam"></div>
+
+        <!-- Highlight overlays (positioned absolutely over elements) -->
+        <div class="scan-highlight" id="hl-logo" style="top:11px;left:14px;width:108px;height:22px;"></div>
+        <div class="scan-highlight" id="hl-nav" style="top:0px;left:0px;right:0px;height:44px;"></div>
+        <div class="scan-highlight" id="hl-colors" style="top:109px;left:0;right:0;height:56px;"></div>
+        <div class="scan-highlight" id="hl-typography" style="top:46px;left:14px;width:280px;height:62px;"></div>
+        <div class="scan-highlight" id="hl-hero" style="top:44px;left:0;right:0;height:65px;"></div>
+
+        <!-- The fake website being "scanned" -->
+        <div class="fake-website">
+          <!-- Nav -->
+          <div class="fw-nav">
+            <div class="fw-logo-area">
+              <div class="fw-logo-shape"></div>
+              <span class="fw-logo-text">Linear</span>
+            </div>
+            <div class="fw-nav-links">
+              <span class="fw-nav-link">Features</span>
+              <span class="fw-nav-link">Changelog</span>
+              <span class="fw-nav-link">Pricing</span>
+            </div>
+            <div class="fw-nav-cta">Start free</div>
+          </div>
+          <!-- Hero -->
+          <div class="fw-hero">
+            <div class="fw-hero-eyebrow">BUILT FOR VELOCITY</div>
+            <div class="fw-hero-h1">The issue tracker you'll actually use</div>
+            <div class="fw-hero-p">Streamline software projects, sprints, tasks, and bug tracking. Built for high-performance teams.</div>
+            <div class="fw-hero-btns">
+              <div class="fw-btn-p">Get started free</div>
+              <div class="fw-btn-s">Learn more →</div>
+            </div>
+          </div>
+          <!-- Colors row -->
+          <div class="fw-colors">
+            <div class="fw-swatch" style="background:#5e6ad2"></div>
+            <div class="fw-swatch" style="background:#1a1a2e"></div>
+            <div class="fw-swatch" style="background:#f0f0f0"></div>
+            <div class="fw-swatch" style="background:#8b8fa8"></div>
+            <div class="fw-swatch" style="background:#ff5f57"></div>
+            <span class="fw-color-label">Extracted: 5 brand colors</span>
+          </div>
+          <!-- Typography -->
+          <div class="fw-type">
+            <div class="fw-type-label">TYPEFACE DETECTED</div>
+            <div class="fw-type-specimen">Inter Variable</div>
+            <div class="fw-type-meta">Weight range: 300–700 · Used in 38 elements</div>
+          </div>
+          <!-- Cards -->
+          <div class="fw-cards">
+            <div class="fw-card">
+              <div class="fw-card-icon"></div>
+              <div class="fw-card-t">Linear Method</div>
+              <div class="fw-card-p">A systematic approach to project management</div>
+            </div>
+            <div class="fw-card">
+              <div class="fw-card-icon" style="background:#8b8fa8"></div>
+              <div class="fw-card-t">Cycles</div>
+              <div class="fw-card-p">Time-boxed sprints built into the workflow</div>
+            </div>
+            <div class="fw-card">
+              <div class="fw-card-icon" style="background:#ff5f57"></div>
+              <div class="fw-card-t">Triage</div>
+              <div class="fw-card-p">Handle incoming issues without disruption</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Brand info panel -->
+    <div class="brand-panel">
+      <div class="brand-panel-header">
+        <div class="brand-panel-title">Brand extraction</div>
+      </div>
+
+      <div class="brand-sections" id="brand-sections">
+
+        <!-- Logo -->
+        <div class="brand-section" id="bs-logo">
+          <div class="bs-label"><div class="bs-label-dot"></div> Logo & identity</div>
+          <div class="logo-preview">
+            <div class="logo-mark-lg">L</div>
+            <div class="logo-text-info">
+              <div class="logo-name">Linear</div>
+              <div class="logo-tagline">The issue tracker built for speed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="brand-section" id="bs-colors">
+          <div class="bs-label"><div class="bs-label-dot"></div> Color palette</div>
+          <div class="palette-grid">
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#5e6ad2;"></div>
+              <div class="palette-info">
+                <div class="palette-hex">#5e6ad2</div>
+                <div class="palette-role">Primary / Brand</div>
+              </div>
+            </div>
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#1a1a2e;"></div>
+              <div class="palette-info">
+                <div class="palette-hex">#1a1a2e</div>
+                <div class="palette-role">Dark background</div>
+              </div>
+            </div>
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#f0f0f0; border:1px solid rgba(255,255,255,0.1)"></div>
+              <div class="palette-info">
+                <div class="palette-hex">#f0f0f0</div>
+                <div class="palette-role">Light surface</div>
+              </div>
+            </div>
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#8b8fa8;"></div>
+              <div class="palette-info">
+                <div class="palette-hex">#8b8fa8</div>
+                <div class="palette-role">Muted / Secondary</div>
+              </div>
+            </div>
+            <div class="palette-row">
+              <div class="palette-swatch" style="background:#ff5f57;"></div>
+              <div class="palette-info">
+                <div class="palette-hex">#ff5f57</div>
+                <div class="palette-role">Accent / Alert</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="brand-section" id="bs-type">
+          <div class="bs-label"><div class="bs-label-dot"></div> Typography</div>
+          <div class="type-preview-lg">Inter Variable</div>
+          <div class="type-meta-row">
+            <span class="type-tag">300 Light</span>
+            <span class="type-tag">400 Regular</span>
+            <span class="type-tag">500 Medium</span>
+            <span class="type-tag">600 SemiBold</span>
+            <span class="type-tag">Variable</span>
+          </div>
+        </div>
+
+        <!-- Voice -->
+        <div class="brand-section" id="bs-voice">
+          <div class="bs-label"><div class="bs-label-dot"></div> Brand voice</div>
+          <div class="voice-tags">
+            <span class="voice-tag">Minimal</span>
+            <span class="voice-tag">Precise</span>
+            <span class="voice-tag">Direct</span>
+            <span class="voice-tag">Technical</span>
+            <span class="voice-tag">Calm confidence</span>
+          </div>
+          <div class="voice-summary">
+            Linear speaks to developers and PMs who value velocity over fluff. Sentences are short and declarative. No hype language.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Actions (hidden until done) -->
+      <div class="brand-actions" id="brand-actions">
+        <button class="btn-sm-ghost" onclick="goManualSetup()">Edit manually</button>
+        <button class="btn-sm-fill" onclick="goScreen('s-manual')">
+          Start creating
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 3: MANUAL SETUP
+══════════════════════════════════════════ -->
+<div class="screen" id="s-manual" style="flex-direction:column;">
+
+  <div class="notice-bar">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#d97706" stroke-width="1.2"/><path d="M7 4v4M7 9.5v.5" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Brand is required to create content. Complete at least 2 steps to continue.
+  </div>
+
+  <div class="manual-layout">
+
+    <!-- Sidebar -->
+    <div class="manual-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-head-title">Brand setup</div>
+        <div class="sidebar-head-domain" id="sidebar-domain">linear.app</div>
+      </div>
+      <div class="sidebar-item done" onclick="setManualStep(1)" id="ms1">
+        <div class="step-circle">✓</div>
+        <span>Upload assets</span>
+      </div>
+      <div class="sidebar-item active" onclick="setManualStep(2)" id="ms2">
+        <div class="step-circle">2</div>
+        <span>Theme</span>
+      </div>
+      <div class="sidebar-item" onclick="setManualStep(3)" id="ms3">
+        <div class="step-circle">3</div>
+        <span>Images</span>
+      </div>
+      <div class="sidebar-item" onclick="setManualStep(4)" id="ms4">
+        <div class="step-circle">4</div>
+        <span>Links</span>
+      </div>
+      <div class="sidebar-item" onclick="setManualStep(5)" id="ms5">
+        <div class="step-circle">5</div>
+        <span>Custom</span>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="manual-content-wrap">
+      <div class="manual-content" id="manual-content"></div>
+      <div class="manual-footer">
+        <button class="footer-skip" onclick="goScreen('s-welcome')">← Back</button>
+        <div class="footer-continue">
+          <span class="step-indicator" id="step-indicator">2 / 5</span>
+          <button class="btn btn-fill" style="height:38px; padding:0 20px; font-size:13px;" onclick="nextManualStep()">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════
+// SCREEN SWITCHING
+// ═══════════════════════
+function goScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ═══════════════════════
+// SCREEN 1 LOGIC
+// ═══════════════════════
+function startExtraction() {
+  const domain = document.getElementById('domain-input').value.trim() || 'yourcompany.com';
+  document.getElementById('topbar-domain').textContent = domain;
+  document.getElementById('browser-url').textContent = domain;
+  document.getElementById('sidebar-domain').textContent = domain;
+  goScreen('s-split');
+  runScanAnimation();
+}
+
+function goManualSetup() {
+  const domain = document.getElementById('domain-input').value.trim() || 'yourcompany.com';
+  document.getElementById('sidebar-domain').textContent = domain;
+  setManualStep(1);
+  goScreen('s-manual');
+}
+
+// ═══════════════════════
+// SCAN ANIMATION
+// ═══════════════════════
+const scanSteps = [
+  { label: 'Scanning website...', pct: 10, highlight: 'hl-nav', section: null },
+  { label: 'Extracting logo & identity...', pct: 28, highlight: 'hl-logo', section: 'bs-logo' },
+  { label: 'Extracting color palette...', pct: 50, highlight: 'hl-colors', section: 'bs-colors' },
+  { label: 'Analyzing typography...', pct: 72, highlight: 'hl-typography', section: 'bs-type' },
+  { label: 'Reading brand voice...', pct: 90, highlight: 'hl-hero', section: 'bs-voice' },
+  { label: 'Brand extracted ✓', pct: 100, highlight: null, section: null },
+];
+
+function runScanAnimation() {
+  // Reset
+  document.querySelectorAll('.scan-highlight').forEach(h => h.classList.remove('visible'));
+  document.querySelectorAll('.brand-section').forEach(s => s.classList.remove('revealed'));
+  document.getElementById('brand-actions').classList.remove('revealed');
+
+  const beam = document.getElementById('scan-beam');
+  const viewport = document.getElementById('browser-viewport');
+  const vpHeight = viewport.offsetHeight || 400;
+
+  // Beam sweep
+  let beamY = 0;
+  beam.style.top = '0px';
+  beam.classList.add('active');
+
+  const beamInterval = setInterval(() => {
+    beamY += 3;
+    if (beamY > vpHeight) beamY = 0;
+    beam.style.top = beamY + 'px';
+  }, 30);
+
+  let step = 0;
+  function tick() {
+    if (step >= scanSteps.length) {
+      clearInterval(beamInterval);
+      beam.classList.remove('active');
+      document.getElementById('brand-actions').classList.add('revealed');
+      document.getElementById('scan-dot').style.background = '#22c55e';
+      return;
+    }
+
+    const s = scanSteps[step];
+    document.getElementById('scan-step-label').textContent = s.label;
+
+    // Progress bar
+    document.getElementById('progress-bar').style.width = s.pct + '%';
+    document.getElementById('progress-pct').textContent = s.pct + '%';
+
+    // Highlight element on fake website
+    if (s.highlight) {
+      // Remove prev highlights
+      document.querySelectorAll('.scan-highlight').forEach(h => h.classList.remove('visible'));
+      document.getElementById(s.highlight).classList.add('visible');
+    } else {
+      document.querySelectorAll('.scan-highlight').forEach(h => h.classList.remove('visible'));
+    }
+
+    // Reveal brand section on right
+    if (s.section) {
+      setTimeout(() => {
+        document.getElementById(s.section).classList.add('revealed');
+      }, 300);
+    }
+
+    step++;
+    setTimeout(tick, step === 1 ? 800 : 1100);
+  }
+
+  setTimeout(tick, 600);
+}
+
+// ═══════════════════════
+// MANUAL SETUP
+// ═══════════════════════
+let currentManualStep = 1;
+
+const manualSteps = {
+  1: {
+    title: 'Upload brand assets',
+    desc: 'Upload your logo, brand guidelines PDF, or any visual assets. We\'ll use these to build your brand profile.',
+    render: () => `
+      <div class="upload-zone" onclick="">
+        <div class="upload-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 12V4M9 4L6 7M9 4l3 3" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="#888" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="upload-main">Drop files here or click to upload</div>
+        <div class="upload-hint">PDF, PNG, SVG, JPEG · Up to 20 MB each</div>
+      </div>
+      <div class="file-list">
+        <div class="file-item">
+          <span class="file-ext-badge">PDF</span>
+          <span class="file-name">brand-guidelines-2024.pdf</span>
+          <span class="file-size">3.2 MB</span>
+        </div>
+        <div class="file-item">
+          <span class="file-ext-badge">SVG</span>
+          <span class="file-name">logo-primary.svg</span>
+          <span class="file-size">24 KB</span>
+        </div>
+        <div class="file-item">
+          <span class="file-ext-badge">PNG</span>
+          <span class="file-name">logo-dark.png</span>
+          <span class="file-size">142 KB</span>
+        </div>
+      </div>
+    `
+  },
+  2: {
+    title: 'Choose a theme',
+    desc: 'Pick a visual base for your brand. You can customize every detail in the brand editor after setup.',
+    render: () => `
+      <div class="theme-grid">
+        ${[
+          { name: 'Minimal light', desc: 'Clean · Airy · Soft', bg: '#f5f5f5', dots: ['#1a1a1a','#6366f1','#888'] },
+          { name: 'Dark precision', desc: 'Dense · Technical · Sharp', bg: '#0c0c0e', dots: ['#6366f1','#e0e0e0','#555'] },
+          { name: 'Warm editorial', desc: 'Organic · Rich · Grounded', bg: '#f5ede0', dots: ['#9c6b30','#1a1a1a','#d4b896'] },
+          { name: 'Bold neon', desc: 'Energetic · Modern · High contrast', bg: '#0a0a0a', dots: ['#00ff88','#ff3366','#ffffff'] }
+        ].map((t, i) => `
+          <div class="theme-card ${i === 1 ? 'selected' : ''}" onclick="selectTheme(this)">
+            <div class="theme-preview" style="background:${t.bg};">
+              ${t.dots.map(c => `<div class="theme-dot" style="background:${c};"></div>`).join('')}
+            </div>
+            <div class="theme-name">${t.name}</div>
+            <div class="theme-desc">${t.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    `
+  },
+  3: {
+    title: 'Brand imagery',
+    desc: 'Add photography or illustration styles that represent your brand\'s visual language.',
+    render: () => `
+      <div class="upload-zone" onclick="">
+        <div class="upload-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#888" stroke-width="1.5"/><circle cx="6.5" cy="8" r="1.5" stroke="#888" stroke-width="1.2"/><path d="M2 13l4-4 3 3 2-2 5 4" stroke="#888" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="upload-main">Add images to your brand library</div>
+        <div class="upload-hint">These will be available when generating content</div>
+      </div>
+      <div style="margin-top:8px; font-size:12px; color:var(--text-3); line-height:1.6;">
+        Tip: Add 5–10 images that represent your visual style. Brew will use them as style references when generating brand content.
+      </div>
+    `
+  },
+  4: {
+    title: 'Brand links',
+    desc: 'Add your key channels so Brew can keep content consistent across platforms.',
+    render: () => `
+      <div class="field-group">
+        ${[
+          { label: 'Website', prefix: 'https://', placeholder: 'yourcompany.com' },
+          { label: 'Instagram', prefix: 'instagram.com/', placeholder: 'yourhandle' },
+          { label: 'Twitter / X', prefix: 'x.com/', placeholder: 'yourhandle' },
+          { label: 'LinkedIn', prefix: 'linkedin.com/company/', placeholder: 'yourcompany' },
+        ].map(f => `
+          <div class="field">
+            <div class="field-label">${f.label}</div>
+            <div class="field-prefix-wrap">
+              <span class="field-prefix-label">${f.prefix}</span>
+              <input class="field-prefix-input" type="text" placeholder="${f.placeholder}">
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `
+  },
+  5: {
+    title: 'Custom instructions',
+    desc: 'Give Brew specific rules about your brand voice, content restrictions, or tone preferences.',
+    render: () => `
+      <textarea class="field-input" placeholder="e.g. Always use first-person plural ('we', 'our'). Avoid exclamation marks. Never mention competitors by name. Prefer sentence case over title case in headings..." style="height:120px;"></textarea>
+      <div class="brand-summary-box">
+        <div class="bs-box-title">Brand summary</div>
+        <div class="bs-box-content">
+          3 assets uploaded · Dark precision theme selected · 4 links added<br>
+          Typography: Inter Variable · Colors: 5 defined<br>
+          Tone: Minimal, precise, technical
+        </div>
+      </div>
+    `
+  }
+};
+
+function setManualStep(n) {
+  currentManualStep = n;
+  // Update sidebar
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById('ms' + i);
+    el.className = 'sidebar-item';
+    const circle = el.querySelector('.step-circle');
+    if (i < n) {
+      el.classList.add('done');
+      circle.textContent = '✓';
+    } else if (i === n) {
+      el.classList.add('active');
+      circle.textContent = i;
+    } else {
+      circle.textContent = i;
+    }
+  }
+  // Render content
+  const s = manualSteps[n];
+  document.getElementById('manual-content').innerHTML = `
+    <p class="mc-title">${s.title}</p>
+    <p class="mc-desc">${s.desc}</p>
+    ${s.render()}
+  `;
+  document.getElementById('step-indicator').textContent = n + ' / 5';
+}
+
+function nextManualStep() {
+  if (currentManualStep < 5) {
+    setManualStep(currentManualStep + 1);
+  } else {
+    goScreen('s-split');
+    setTimeout(() => {
+      document.querySelectorAll('.brand-section').forEach(s => s.classList.add('revealed'));
+      document.getElementById('brand-actions').classList.add('revealed');
+    }, 400);
+  }
+}
+
+function selectTheme(el) {
+  el.closest('.theme-grid').querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Init
+setManualStep(1);
+</script>
+</body>
+</html>

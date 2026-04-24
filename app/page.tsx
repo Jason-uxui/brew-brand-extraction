@@ -1,19 +1,47 @@
-import { Button } from "@/components/ui/button"
+'use client'
+
+import { useState } from 'react'
+import { DomainEntry } from '@/components/brand-setup/domain-entry'
+import { Extraction } from '@/components/brand-setup/extraction'
+import { BrandResult } from '@/components/brand-setup/brand-result'
+import { ManualSetup } from '@/components/brand-setup/manual-setup'
+
+type Screen = 'entry' | 'extracting' | 'result' | 'manual'
 
 export default function Page() {
+  const [screen, setScreen] = useState<Screen>('entry')
+  const [domain, setDomain] = useState('')
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="h-svh overflow-hidden bg-background">
+      {screen === 'entry' && (
+        <DomainEntry
+          onExtract={(d) => {
+            setDomain(d)
+            setScreen('extracting')
+          }}
+          onManual={(d) => {
+            setDomain(d)
+            setScreen('manual')
+          }}
+        />
+      )}
+
+      {screen === 'extracting' && (
+        <Extraction domain={domain} onComplete={() => setScreen('result')} />
+      )}
+
+      {screen === 'result' && (
+        <BrandResult
+          domain={domain}
+          onEditManually={() => setScreen('manual')}
+          onStartCreating={() => {}}
+        />
+      )}
+
+      {screen === 'manual' && (
+        <ManualSetup domain={domain} onFinish={() => {}} />
+      )}
     </div>
   )
 }

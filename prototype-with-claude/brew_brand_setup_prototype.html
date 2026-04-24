@@ -1,0 +1,875 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  .brew-app {
+    min-height: 520px;
+    background: var(--color-background-tertiary);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    min-height: 520px;
+  }
+  .screen.active { display: flex; }
+
+  /* ─── Screen 1: Welcome / domain entry ─── */
+  #s-welcome {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 48px 40px 40px;
+    background: var(--color-background-primary);
+  }
+
+  .brew-logo {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brew-logo-mark {
+    width: 24px; height: 24px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .welcome-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .welcome-sub {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+
+  .domain-input-wrap {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .domain-prefix {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+  }
+  .domain-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 56px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-secondary);
+    font-size: 14px;
+    color: var(--color-text-primary);
+    outline: none;
+    font-family: var(--font-sans);
+    transition: border-color 0.15s;
+  }
+  .domain-input:focus { border-color: var(--color-border-primary); }
+  .domain-input::placeholder { color: var(--color-text-tertiary); }
+
+  .welcome-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 8px;
+  }
+  .btn-ghost {
+    flex: 1;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: background 0.12s;
+  }
+  .btn-ghost:hover { background: var(--color-background-secondary); }
+  .btn-primary {
+    flex: 2;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    border: none;
+    background: #1a1a1a;
+    color: #f5f5f5;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: opacity 0.12s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* ─── Screen 2: Extracting ─── */
+  #s-extracting {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    background: var(--color-background-primary);
+    padding: 48px 40px;
+  }
+  .ext-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 28px;
+  }
+  .ext-domain-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    margin-bottom: 40px;
+  }
+  .ext-domain-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .progress-list {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .progress-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    transition: color 0.3s;
+  }
+  .progress-item:last-child { border-bottom: none; }
+  .progress-item.done { color: var(--color-text-primary); }
+  .progress-item.active { color: var(--color-text-primary); }
+  .p-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-border-secondary);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    transition: all 0.3s;
+  }
+  .progress-item.done .p-icon {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+  .progress-item.active .p-icon {
+    border-color: #1a1a1a;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .active-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #1a1a1a;
+  }
+
+  /* ─── Screen 3: Brand preview ─── */
+  #s-brand {
+    background: var(--color-background-primary);
+    padding: 0;
+  }
+  .brand-header {
+    padding: 20px 24px 16px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-header-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .brand-domain-chip {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .brand-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--color-border-tertiary);
+    flex: 1;
+  }
+  .brand-cell {
+    background: var(--color-background-primary);
+    padding: 20px 20px;
+  }
+  .cell-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 14px;
+  }
+
+  .logo-box {
+    width: 80px; height: 80px;
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+  }
+  .logo-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
+  }
+  .logo-tagline {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  .color-swatches {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.1s;
+    position: relative;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch-label {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+  }
+
+  .font-preview {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .font-meta {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info-item {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+  .info-key {
+    color: var(--color-text-tertiary);
+    font-size: 11px;
+    margin-bottom: 1px;
+  }
+
+  .brand-footer {
+    padding: 16px 24px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-outline {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: background 0.12s;
+  }
+  .btn-outline:hover { background: var(--color-background-secondary); }
+  .btn-solid {
+    height: 36px;
+    padding: 0 20px;
+    border-radius: var(--border-radius-md);
+    border: none;
+    background: #1a1a1a;
+    color: #f5f5f5;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: opacity 0.12s;
+  }
+  .btn-solid:hover { opacity: 0.85; }
+
+  /* ─── Screen 4: Manual Setup ─── */
+  #s-manual {
+    background: var(--color-background-primary);
+    padding: 0;
+  }
+  .manual-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    border-right: 0.5px solid var(--color-border-tertiary);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background 0.1s;
+    border-radius: 0;
+  }
+  .sidebar-step:hover { background: var(--color-background-secondary); }
+  .sidebar-step.active {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    background: var(--color-background-secondary);
+  }
+  .sidebar-step.done { color: var(--color-text-secondary); }
+  .step-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-border-secondary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+  }
+  .sidebar-step.active .step-num {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+  .sidebar-step.done .step-num {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+    font-size: 9px;
+  }
+
+  .manual-main {
+    display: flex;
+    flex: 1;
+  }
+  .manual-content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-y: auto;
+  }
+  .manual-step-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+  .manual-step-desc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .upload-zone {
+    border: 1.5px dashed var(--color-border-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 36px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--color-background-secondary);
+  }
+  .upload-zone:hover {
+    border-color: var(--color-border-primary);
+    background: var(--color-background-tertiary);
+  }
+  .upload-icon {
+    width: 36px; height: 36px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .upload-text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+  }
+  .upload-hint {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-primary);
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+  .file-ext {
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+  }
+  .file-size {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .manual-footer {
+    padding: 14px 24px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Nav tabs at top */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-primary);
+    padding: 0 24px;
+  }
+  .tab {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    padding: 12px 0;
+    margin-right: 24px;
+    cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .tab.active {
+    color: var(--color-text-primary);
+    border-bottom-color: #1a1a1a;
+    font-weight: 500;
+  }
+  .tab:hover:not(.active) { color: var(--color-text-primary); }
+
+  .view-toggle {
+    display: flex;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 2px;
+    gap: 2px;
+  }
+  .vtab {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    border: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    transition: background 0.12s, color 0.12s;
+  }
+  .vtab.active {
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .notice-bar {
+    background: #fef9ec;
+    border-bottom: 0.5px solid #f6d860;
+    padding: 9px 24px;
+    font-size: 12px;
+    color: #8a6800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
+
+<h2 class="sr-only">Brew brand setup prototype — three-screen onboarding flow: domain entry, brand extraction, and brand preview</h2>
+
+<div class="brew-app">
+
+  <!-- S1: Welcome -->
+  <div class="screen active" id="s-welcome">
+    <div class="brew-logo">
+      <div class="brew-logo-mark">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="#f5f5f5" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="#f5f5f5"/></svg>
+      </div>
+      BREW
+    </div>
+    <p class="welcome-title">Set up your brand</p>
+    <p class="welcome-sub">Enter your website and we'll extract your brand identity automatically — logo, colors, fonts, and more.</p>
+    <div class="domain-input-wrap">
+      <span class="domain-prefix">https://</span>
+      <input class="domain-input" id="domain-field" type="text" placeholder="yourcompany.com" value="linear.app" />
+    </div>
+    <div class="welcome-actions">
+      <button class="btn-ghost" onclick="goManual()">Set up manually</button>
+      <button class="btn-primary" onclick="startExtract()">Extract brand →</button>
+    </div>
+  </div>
+
+  <!-- S2: Extracting -->
+  <div class="screen" id="s-extracting">
+    <p class="ext-label">BRAND EXTRACTION</p>
+    <div class="ext-domain-badge">
+      <div class="ext-domain-dot"></div>
+      <span id="ext-domain-text">linear.app</span>
+    </div>
+    <div class="progress-list" id="progress-list">
+      <div class="progress-item" id="p1">
+        <div class="p-icon">1</div>
+        <span>Scanning website</span>
+      </div>
+      <div class="progress-item" id="p2">
+        <div class="p-icon">2</div>
+        <span>Extracting color palette</span>
+      </div>
+      <div class="progress-item" id="p3">
+        <div class="p-icon">3</div>
+        <span>Identifying typography</span>
+      </div>
+      <div class="progress-item" id="p4">
+        <div class="p-icon">4</div>
+        <span>Reading brand voice</span>
+      </div>
+      <div class="progress-item" id="p5">
+        <div class="p-icon">5</div>
+        <span>Finalizing brand profile</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Brand Result -->
+  <div class="screen" id="s-brand" style="flex-direction:column;">
+    <div class="brand-header">
+      <span class="brand-header-title">Here is your brand</span>
+      <span class="brand-domain-chip" id="result-domain">linear.app</span>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="brand-body">
+        <!-- Logo + colors -->
+        <div class="brand-cell" style="border-bottom:0.5px solid var(--color-border-tertiary);">
+          <div class="cell-label">LOGO</div>
+          <div class="logo-box" style="background:#5e6ad2; color:#fff; font-family: var(--font-mono);">L</div>
+          <div class="logo-name">Linear</div>
+          <div class="logo-tagline">Project management, reimagined</div>
+        </div>
+        <!-- Brand stuff -->
+        <div class="brand-cell" style="border-bottom:0.5px solid var(--color-border-tertiary);">
+          <div class="cell-label">COLORS</div>
+          <div class="color-swatches">
+            <div class="swatch" style="background:#5e6ad2;" title="Primary"></div>
+            <div class="swatch" style="background:#1a1a2e;" title="Dark"></div>
+            <div class="swatch" style="background:#f2f2f2;" title="Surface"></div>
+            <div class="swatch" style="background:#8b8fa8;" title="Muted"></div>
+            <div class="swatch" style="background:#ff5f57;" title="Accent"></div>
+          </div>
+          <div class="swatch-label">#5e6ad2 · #1a1a2e · #f2f2f2</div>
+        </div>
+        <!-- Typography -->
+        <div class="brand-cell">
+          <div class="cell-label">TYPOGRAPHY</div>
+          <div class="font-preview">Inter</div>
+          <div class="font-meta">Variable · Regular, Medium, Semibold</div>
+        </div>
+        <!-- Info -->
+        <div class="brand-cell">
+          <div class="cell-label">INFO</div>
+          <div class="info-row">
+            <div class="info-item"><div class="info-key">Category</div>Productivity / Dev tools</div>
+            <div class="info-item"><div class="info-key">Tone</div>Minimal, precise, focused</div>
+            <div class="info-item"><div class="info-key">Voice</div>Direct · Technical · Calm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="brand-footer">
+      <button class="btn-outline" onclick="goScreen('s-welcome')">← Start over</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" onclick="goManual()">Edit manually</button>
+        <button class="btn-solid" onclick="goScreen('s-manual')">Start creating →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: Manual Setup -->
+  <div class="screen" id="s-manual" style="flex-direction:column;">
+    <div class="notice-bar" id="notice-bar" style="display:none;">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#8a6800" stroke-width="1.2"/><text x="7" y="10.5" text-anchor="middle" fill="#8a6800" font-size="8" font-family="sans-serif">!</text></svg>
+      Brand is required to create content. Complete setup to continue.
+    </div>
+    <div class="manual-main">
+      <div class="manual-sidebar">
+        <div class="sidebar-step done" onclick="setStep(1)">
+          <div class="step-num">✓</div>
+          <span>Upload assets</span>
+        </div>
+        <div class="sidebar-step active" onclick="setStep(2)">
+          <div class="step-num">2</div>
+          <span>Theme</span>
+        </div>
+        <div class="sidebar-step" onclick="setStep(3)">
+          <div class="step-num">3</div>
+          <span>Images</span>
+        </div>
+        <div class="sidebar-step" onclick="setStep(4)">
+          <div class="step-num">4</div>
+          <span>Links</span>
+        </div>
+        <div class="sidebar-step" onclick="setStep(5)">
+          <div class="step-num">5</div>
+          <span>Custom</span>
+        </div>
+      </div>
+      <div class="manual-content" id="manual-content">
+        <!-- Step content injected by JS -->
+      </div>
+    </div>
+    <div class="manual-footer">
+      <button class="btn-ghost" onclick="goScreen('s-brand')" style="height:36px; padding:0 16px;">Skip for now</button>
+      <button class="btn-solid" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 2;
+
+  const stepContent = {
+    1: {
+      title: 'Upload brand assets',
+      desc: 'Upload your logo, brand guidelines PDF, or any images that represent your brand.',
+      html: `
+        <div class="upload-zone">
+          <div class="upload-icon">↑</div>
+          <div class="upload-text">Drop files here or click to upload</div>
+          <div class="upload-hint">PDF, PNG, SVG, JPEG — up to 20MB each</div>
+        </div>
+        <div class="file-list">
+          <div class="file-item">
+            <span class="file-ext">PDF</span>
+            <span>brand-guidelines-2024.pdf</span>
+            <span class="file-size">3.2 MB</span>
+          </div>
+          <div class="file-item">
+            <span class="file-ext">SVG</span>
+            <span>logo-primary.svg</span>
+            <span class="file-size">24 KB</span>
+          </div>
+        </div>
+      `
+    },
+    2: {
+      title: 'Choose a theme',
+      desc: 'Select a base theme. You can fine-tune colors and typography in the next steps.',
+      html: `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+          ${['Minimal light','Editorial dark','Soft warm','Neon bold'].map((n,i) => `
+          <div onclick="selectTheme(this)" style="border:${i===0?'1.5px solid #1a1a1a':'0.5px solid var(--color-border-tertiary)'}; border-radius:var(--border-radius-md); padding:16px; cursor:pointer; transition:border-color 0.12s; background:var(--color-background-primary);">
+            <div style="width:100%; height:44px; border-radius:6px; margin-bottom:10px; background:${['#f5f5f5','#1a1a1a','#fdf6ee','#0a0a0a'][i]}; display:flex; align-items:center; justify-content:center; gap:6px;">
+              ${['#1a1a1a','#5e6ad2','#c9a77a','#00ff88'].map(c=>`<div style="width:10px;height:10px;border-radius:50%;background:${c};"></div>`).join('')}
+            </div>
+            <div style="font-size:12px; font-weight:500; color:var(--color-text-primary);">${n}</div>
+          </div>`).join('')}
+        </div>
+        <div style="font-size:12px; color:var(--color-text-tertiary);">You can customize any theme in detail after setup.</div>
+      `
+    },
+    3: {
+      title: 'Add brand images',
+      desc: 'Add photography, product images, or illustration styles that represent your brand.',
+      html: `
+        <div class="upload-zone" style="margin-bottom:12px;">
+          <div class="upload-icon">+</div>
+          <div class="upload-text">Add images to your brand library</div>
+          <div class="upload-hint">These will be available when creating content</div>
+        </div>
+        <div style="font-size:12px; color:var(--color-text-tertiary); margin-top:8px;">Tip: Add 5–10 images that best represent your brand's visual style.</div>
+      `
+    },
+    4: {
+      title: 'Brand links',
+      desc: 'Add links to your key brand channels so Brew can keep content consistent.',
+      html: `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${[['Website','https://'],['Instagram','@'],['Twitter / X','@'],['LinkedIn','linkedin.com/company/']].map(([label,ph])=>`
+          <div>
+            <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:5px;font-weight:500;">${label}</div>
+            <input style="width:100%;height:38px;padding:0 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:13px;color:var(--color-text-primary);font-family:var(--font-sans);outline:none;" placeholder="${ph}" />
+          </div>`).join('')}
+        </div>
+      `
+    },
+    5: {
+      title: 'Custom instructions',
+      desc: 'Tell Brew anything specific about your brand voice, tone, or content rules.',
+      html: `
+        <textarea style="width:100%;height:120px;padding:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);font-size:13px;color:var(--color-text-primary);font-family:var(--font-sans);outline:none;resize:none;line-height:1.6;" placeholder="e.g. Always use first-person plural ('we', 'our'). Avoid exclamation marks. Never mention competitors by name..."></textarea>
+        <div style="margin-top:20px;padding:16px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;">Brand summary</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Linear · Productivity tool · Minimal, technical tone · Inter · 5 colors defined · 2 assets uploaded</div>
+        </div>
+      `
+    }
+  };
+
+  function renderStep(n) {
+    const s = stepContent[n];
+    document.getElementById('manual-content').innerHTML = `
+      <p class="manual-step-title">${s.title}</p>
+      <p class="manual-step-desc">${s.desc}</p>
+      ${s.html}
+    `;
+    document.querySelectorAll('.sidebar-step').forEach((el, i) => {
+      el.className = 'sidebar-step';
+      if (i + 1 < n) el.classList.add('done');
+      else if (i + 1 === n) el.classList.add('active');
+      const num = el.querySelector('.step-num');
+      if (i + 1 < n) num.textContent = '✓';
+      else num.textContent = i + 1;
+    });
+  }
+
+  function setStep(n) {
+    currentStep = n;
+    renderStep(n);
+  }
+
+  function nextStep() {
+    if (currentStep < 5) {
+      setStep(currentStep + 1);
+    } else {
+      goScreen('s-brand');
+    }
+  }
+
+  function goScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goManual() {
+    document.getElementById('notice-bar').style.display = 'flex';
+    setStep(1);
+    goScreen('s-manual');
+  }
+
+  function startExtract() {
+    const domain = document.getElementById('domain-field').value || 'yourcompany.com';
+    document.getElementById('ext-domain-text').textContent = domain;
+    document.getElementById('result-domain').textContent = domain;
+    goScreen('s-extracting');
+
+    const steps = ['p1','p2','p3','p4','p5'];
+    let i = 0;
+
+    function tick() {
+      if (i > 0) {
+        const prev = document.getElementById(steps[i-1]);
+        prev.classList.remove('active');
+        prev.classList.add('done');
+        prev.querySelector('.p-icon').innerHTML = '✓';
+      }
+      if (i < steps.length) {
+        const cur = document.getElementById(steps[i]);
+        cur.classList.add('active');
+        cur.querySelector('.p-icon').innerHTML = '<div class="active-dot"></div>';
+        i++;
+        setTimeout(tick, 900);
+      } else {
+        setTimeout(() => goScreen('s-brand'), 400);
+      }
+    }
+    tick();
+  }
+
+  function selectTheme(el) {
+    document.querySelectorAll('#manual-content [onclick="selectTheme(this)"]').forEach(t => {
+      t.style.border = '0.5px solid var(--color-border-tertiary)';
+    });
+    el.style.border = '1.5px solid #1a1a1a';
+  }
+
+  renderStep(currentStep);
+</script>
