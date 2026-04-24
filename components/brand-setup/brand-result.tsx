@@ -27,11 +27,11 @@ const ALPHABET_PAIRS = ['Aa','Bb','Cc','Dd','Ee','Ff','Gg','Hh','Ii','Jj','Kk','
 
 /* ─── Shared primitives ─── */
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">{children}</p>
+  return <p className="mb-3 text-sm font-semibold text-muted-foreground/50">{children}</p>
 }
 
 function Block({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-border bg-card p-4 ${className ?? ''}`}>{children}</div>
+  return <div className={`rounded-xl bg-card p-4 ${className ?? ''}`}>{children}</div>
 }
 
 function BlockHeader({ icon, title, right }: { icon: IconSvgElement; title: string; right?: React.ReactNode }) {
@@ -104,10 +104,6 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
               </div>
               <div>
                 <p className="text-[15px] font-semibold tracking-tight text-foreground">{name}</p>
-                <p className="mt-0.5 text-[12px] text-muted-foreground">Build better products, ship faster.</p>
-                <span className="mt-1.5 inline-block rounded border border-border bg-background px-2 py-0.5 text-[10px] text-muted-foreground/60">
-                  Wordmark detected
-                </span>
               </div>
             </div>
           </Block>
@@ -190,15 +186,6 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
                 <div className="inline-flex items-center rounded-xl bg-foreground px-6 py-3 text-[14px] font-semibold text-background">
                   Initialize Project
                 </div>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-col gap-2 border-t border-border pt-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[12px] text-muted-foreground/50">Overview</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[12px] text-muted-foreground/50">Resources</span>
-                <span className="text-[12px] text-muted-foreground/35">24</span>
               </div>
             </div>
           </Block>
@@ -369,7 +356,6 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-[11px] text-muted-foreground/40">4 images detected from website</p>
           </Block>
 
           {/* ── Links ── */}
@@ -381,11 +367,10 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
                 { icon: InstagramIcon, label: 'Instagram', url: `instagram.com/${raw.toLowerCase()}` },
                 { icon: LinkedinIcon, label: 'LinkedIn', url: `linkedin.com/company/${raw.toLowerCase()}` },
               ].map((link) => (
-                <div key={link.label} className="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2.5">
-                  <HugeiconsIcon icon={link.icon} size={13} className="shrink-0 text-muted-foreground/50" />
+                <div key={link.label} className="flex items-center gap-3">
+                  <HugeiconsIcon icon={link.icon} size={13} className="shrink-0 text-muted-foreground" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium text-foreground/60">{link.label}</p>
-                    <p className="truncate font-mono text-[11px] text-muted-foreground/40">{link.url}</p>
+                    <p className="truncate font-mono text-[11px] text-muted-foreground">{link.url}</p>
                   </div>
                 </div>
               ))}
