@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { MagicWand01Icon } from '@hugeicons/core-free-icons'
@@ -39,11 +40,15 @@ export function DomainEntry({ onExtract, onManual }: Props) {
       {/* ── Right column: form ── */}
       <div className="flex flex-1 flex-col items-center justify-center px-12">
         {/* Logo */}
-        <div className="mb-12 flex items-center gap-2 text-sm font-medium tracking-[0.12em] text-muted-foreground">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-            <span className="text-xs font-bold text-primary-foreground">B</span>
-          </div>
-          BREW
+        <div className="mb-12">
+          <Image
+            src="/logo.svg"
+            alt="Brew"
+            width={80}
+            height={22}
+            className="h-6 w-auto dark:invert"
+            priority
+          />
         </div>
 
         {/* Eyebrow */}
