@@ -309,17 +309,11 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
           {/* ── Target Audience ── */}
           <Block>
             <SectionLabel>Target Audience</SectionLabel>
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                { label: 'Product Managers', desc: 'Own roadmap and delivery' },
-                { label: 'Engineering Teams', desc: 'Building and shipping features' },
-                { label: 'Startup Founders', desc: 'Moving fast with small teams' },
-                { label: 'Design Teams', desc: 'Collaborating on product UX' },
-              ].map((a) => (
-                <div key={a.label} className="rounded-lg border border-border bg-background px-3 py-2.5">
-                  <p className="text-[12px] font-medium text-foreground">{a.label}</p>
-                  <p className="mt-0.5 text-[10px] text-muted-foreground/60">{a.desc}</p>
-                </div>
+            <div className="flex flex-wrap gap-2">
+              {['Companies', 'teams', 'various industries', 'manufacturing', 'technology', 'financial services', 'retail', 'public sector', 'education', 'health', 'life sciences', 'developers'].map((tag) => (
+                <span key={tag} className="rounded-full border border-border px-3 py-1.5 text-[13px] text-foreground">
+                  {tag}
+                </span>
               ))}
             </div>
           </Block>
@@ -327,21 +321,16 @@ export function BrandResult({ domain, onEditManually, onStartCreating }: Props) 
           {/* ── Products & Services ── */}
           <Block>
             <SectionLabel>Products &amp; Services</SectionLabel>
-            <div className="flex flex-col gap-2">
-              {[
-                { name: 'Project Board', desc: 'Kanban and sprint planning for teams' },
-                { name: 'Design Handoff', desc: 'Sync Figma designs to dev in one click' },
-                { name: 'Analytics Dashboard', desc: 'Real-time metrics on feature adoption' },
-                { name: 'Team Workspace', desc: 'Docs, threads, and decisions in one place' },
-              ].map((p, i) => (
-                <div key={p.name} className="flex items-start gap-3 rounded-lg border border-border bg-background px-3 py-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[10px] font-semibold text-primary">{i + 1}</span>
-                  <div>
-                    <p className="text-[12px] font-medium text-foreground">{p.name}</p>
-                    <p className="text-[11px] text-muted-foreground/60">{p.desc}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="flex flex-col gap-3">
+              <p className="text-[13px] leading-relaxed text-foreground/80">
+                {name} offers a robust platform for team communication and collaboration, featuring Channels, {name} Connect for external partners, Messaging, Huddles (audio/video calls), and Clips. Its Project Management tools include Templates, Canvas for rich documents, Lists, and File Sharing.
+              </p>
+              <p className="text-[13px] leading-relaxed text-foreground/80">
+                The platform also provides an Agentic Platform for customization, Apps &amp; Integrations, and Workflow Builder for no-code automation and AI automations. Key AI features encompass {name} AI for summaries and search, and an intelligent personal assistant for teams.
+              </p>
+              <p className="text-[13px] leading-relaxed text-foreground/80">
+                Additionally, it offers CRM integrations and enterprise-grade Admin &amp; Security features including Enterprise Key Management.
+              </p>
             </div>
           </Block>
 

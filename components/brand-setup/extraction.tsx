@@ -2,24 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  ScanIcon,
-  ColorsIcon,
-  Edit01Icon,
-  MagicWand01Icon,
-  CheckmarkCircle01Icon,
-  Loading01Icon,
-} from '@hugeicons/core-free-icons'
-import type { IconSvgElement } from '@hugeicons/react'
+import { Tick01Icon, Loading01Icon } from '@hugeicons/core-free-icons'
 import { cn } from '@/lib/utils'
 import { FakeBrowser } from './fake-browser'
 
-const STEPS: { label: string; sublabel: string; icon: IconSvgElement }[] = [
-  { label: 'Scanning website', sublabel: 'Reading pages and structure', icon: ScanIcon },
-  { label: 'Extracting colors', sublabel: 'Identifying palette and contrast', icon: ColorsIcon },
-  { label: 'Analyzing typography', sublabel: 'Detecting fonts and hierarchy', icon: Edit01Icon },
-  { label: 'Reading brand voice', sublabel: 'Understanding tone and style', icon: MagicWand01Icon },
-  { label: 'Finalizing', sublabel: 'Building your brand profile', icon: CheckmarkCircle01Icon },
+const STEPS = [
+  'Scanning website',
+  'Extracting colors',
+  'Analyzing typography',
+  'Reading brand voice',
+  'Finalizing',
 ]
 
 const STEP_DURATION = 1800
@@ -57,7 +49,7 @@ export function Extraction({ domain, onComplete }: Props) {
 
         {/* Domain badge */}
         <div className="mb-10 flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2 text-[13px] text-foreground">
-          <span className="h-[7px] w-[7px] animate-pulse rounded-full bg-green-500" />
+          <span className="h-1.75 w-1.75 animate-pulse rounded-full bg-green-500" />
           <span className="font-mono">{domain || 'yourcompany.com'}</span>
         </div>
 
@@ -70,19 +62,19 @@ export function Extraction({ domain, onComplete }: Props) {
 
             return (
               <div
-                key={step.label}
-                className="flex items-center gap-3.5 border-b border-border py-3.5 last:border-b-0"
+                key={step}
+                className="flex items-center gap-3.5 border-b border-border/50 border-dashed py-3.5 last:border-b-0"
               >
                 <div
                   className={cn(
-                    'flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border transition-all duration-300',
-                    done && 'border-primary bg-primary',
+                    'flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full border transition-all duration-300',
+                    done && 'border-teal-600 bg-teal-600',
                     active && 'border-primary/60 bg-primary/10',
                     pending && 'border-border',
                   )}
                 >
                   {done && (
-                    <HugeiconsIcon icon={CheckmarkCircle01Icon} size={12} className="text-primary-foreground" />
+                    <HugeiconsIcon icon={Tick01Icon} size={12} className="text-white" />
                   )}
                   {active && (
                     <HugeiconsIcon
@@ -97,26 +89,12 @@ export function Extraction({ domain, onComplete }: Props) {
                   )}
                 </div>
 
-                <div className="min-w-0">
-                  <p className={cn(
-                    'text-[13px] font-medium transition-colors duration-300',
-                    (done || active) ? 'text-foreground' : 'text-muted-foreground/35',
-                  )}>
-                    {step.label}
-                  </p>
-                  <p className={cn(
-                    'text-[11px] transition-colors duration-300',
-                    (done || active) ? 'text-muted-foreground/60' : 'text-muted-foreground/20',
-                  )}>
-                    {step.sublabel}
-                  </p>
-                </div>
-
-                <div className="ml-auto shrink-0">
-                  {done && (
-                    <HugeiconsIcon icon={CheckmarkCircle01Icon} size={15} className="text-primary" />
-                  )}
-                </div>
+                <p className={cn(
+                  'text-[13px] font-medium transition-colors duration-300',
+                  (done || active) ? 'text-foreground' : 'text-muted-foreground/35',
+                )}>
+                  {step}
+                </p>
               </div>
             )
           })}
