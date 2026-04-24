@@ -176,7 +176,8 @@ export function ManualSetup({ domain, onFinish }: Props) {
         </aside>
 
         {/* Main content */}
-        <main className="flex flex-1 flex-col overflow-y-auto p-8">
+        <main className="flex flex-1 flex-col overflow-y-auto">
+          <div className="mx-auto w-full max-w-xl px-8 py-8">
           {activeStep === 'upload' && (
             <UploadStep files={files} onRemove={removeFile} />
           )}
@@ -186,6 +187,7 @@ export function ManualSetup({ domain, onFinish }: Props) {
           {activeStep === 'images' && <ImagesStep />}
           {activeStep === 'links' && <LinksStep domain={domain} />}
           {activeStep === 'custom' && <CustomStep />}
+          </div>
         </main>
       </div>
 
