@@ -34,6 +34,7 @@ export default function Page() {
       {screen === 'result' && (
         <BrandResult
           domain={domain}
+          onClose={() => setScreen('entry')}
           onEditManually={() => setScreen('manual')}
           onStartCreating={() => {}}
         />
