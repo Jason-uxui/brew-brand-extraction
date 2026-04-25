@@ -354,6 +354,27 @@ function hexLuma(hex: string): number {
   return (r * 299 + g * 587 + b * 114) / 1000
 }
 
+type ButtonVariantKey = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive'
+
+interface ButtonVariant {
+  bg: string
+  text: string
+  border: string
+}
+
+type ButtonTokens = Record<ButtonVariantKey, ButtonVariant>
+
+function deriveButtonTokens(t: ThemeTokens): ButtonTokens {
+  const primaryText = hexLuma(t.primary) > 160 ? '#000000' : '#ffffff'
+  return {
+    primary:     { bg: t.primary,    text: primaryText, border: t.primary },
+    secondary:   { bg: t.surface,    text: t.text,      border: t.border },
+    outline:     { bg: t.background, text: t.text,      border: t.border },
+    ghost:       { bg: t.background, text: t.text,      border: t.background },
+    destructive: { bg: '#ef4444',    text: '#ffffff',   border: '#ef4444' },
+  }
+}
+
 /* Color pill matching Zed/Codex style */
 function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const light = hexLuma(value) > 160
@@ -442,6 +463,47 @@ function ToggleRow({ label, value, onChange }: { label: string; value: boolean; 
   )
 }
 
+const BUTTON_VARIANT_LIST: { key: ButtonVariantKey; label: string }[] = [
+  { key: 'primary',     label: 'Primary' },
+  { key: 'secondary',   label: 'Secondary' },
+  { key: 'outline',     label: 'Outline' },
+  { key: 'ghost',       label: 'Ghost' },
+  { key: 'destructive', label: 'Destructive' },
+]
+
+function ButtonsSection({ tokens, onChange }: {
+  tokens: ButtonTokens
+  onChange: (variant: ButtonVariantKey, field: keyof ButtonVariant, value: string) => void
+}) {
+  const [active, setActive] = useState<ButtonVariantKey>('primary')
+  const v = tokens[active]
+
+  return (
+    <div className="mt-4 border-t border-border/50 pt-3">
+      <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/40">Buttons</p>
+      <div className="mb-1 flex flex-wrap gap-1">
+        {BUTTON_VARIANT_LIST.map(({ key, label }) => (
+          <button
+            key={key}
+            onClick={() => setActive(key)}
+            className={cn(
+              'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors',
+              active === key
+                ? 'bg-secondary text-foreground'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <ColorRow label="Background" value={v.bg}     onChange={(val) => onChange(active, 'bg',     val)} />
+      <ColorRow label="Text"       value={v.text}   onChange={(val) => onChange(active, 'text',   val)} />
+      <ColorRow label="Border"     value={v.border} onChange={(val) => onChange(active, 'border', val)} />
+    </div>
+  )
+}
+
 /* Preset dropdown */
 function PresetDropdown({
   presets, selected, onSelect,
@@ -508,15 +570,22 @@ function PresetDropdown({
 function ThemeStep() {
   const [selectedPreset, setSelectedPreset] = useState('stripe')
   const [tokens, setTokens] = useState<ThemeTokens>(BRAND_PRESETS[0].tokens)
+  const [buttonTokens, setButtonTokens] = useState<ButtonTokens>(() => deriveButtonTokens(BRAND_PRESETS[0].tokens))
   const [glassSidebar, setGlassSidebar] = useState(true)
 
   const set = <K extends keyof ThemeTokens>(k: K, v: ThemeTokens[K]) =>
     setTokens((t) => ({ ...t, [k]: v }))
 
+  const setButton = (variant: ButtonVariantKey, field: keyof ButtonVariant, value: string) =>
+    setButtonTokens((prev) => ({ ...prev, [variant]: { ...prev[variant], [field]: value } }))
+
   const applyPreset = (id: string) => {
     setSelectedPreset(id)
     const preset = BRAND_PRESETS.find((p) => p.id === id)
-    if (preset) setTokens(preset.tokens)
+    if (preset) {
+      setTokens(preset.tokens)
+      setButtonTokens(deriveButtonTokens(preset.tokens))
+    }
   }
 
   const copyTheme = () => {
@@ -593,6 +662,11 @@ function ThemeStep() {
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/40">Shape</p>
             <SliderRow label="Border radius" value={tokens.radius}      min={0}  max={24} unit="px" onChange={(v) => set('radius', v)} />
             <SliderRow label="Border width"  value={tokens.borderWidth} min={1}  max={3}  unit="px" onChange={(v) => set('borderWidth', v)} />
+          </div>
+
+          {/* Buttons group */}
+          <div className="px-0 pb-2">
+            <ButtonsSection tokens={buttonTokens} onChange={setButton} />
           </div>
 
           {/* Misc group */}
@@ -689,6 +763,34 @@ function ThemeStep() {
             fontSize: `calc(var(--t-size) - 2px)`,
           }}>
             © 2025 Brew · <span style={{ textDecoration: 'underline', cursor: 'pointer' }}>Unsubscribe</span>
+          </div>
+        </div>
+
+        {/* ── Button styles showcase ── */}
+        <div className="mx-auto mt-6 w-full max-w-xs">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/40">Button styles</p>
+          <div className="flex flex-wrap gap-2">
+            {BUTTON_VARIANT_LIST.map(({ key, label }) => {
+              const v = buttonTokens[key]
+              return (
+                <button
+                  key={key}
+                  style={{
+                    background: v.bg,
+                    color: v.text,
+                    border: `var(--t-bw) solid ${v.border}`,
+                    borderRadius: 'var(--t-r)',
+                    padding: '7px 14px',
+                    fontSize: 'var(--t-size)',
+                    fontFamily: 'var(--t-font)',
+                    fontWeight: key === 'primary' || key === 'destructive' ? 600 : 400,
+                    cursor: 'default',
+                  }}
+                >
+                  {label}
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>
